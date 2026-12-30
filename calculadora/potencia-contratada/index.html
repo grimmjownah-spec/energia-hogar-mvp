@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de Potencia Contratada (P1 y P2) | Ahorro en Luz</title>
+  <meta name="description" content="Calcula el ahorro anual y mensual al bajar o ajustar tu potencia eléctrica contratada en punta (P1) y valle (P2) con IEE e IVA incluidos.">
+  <link rel="canonical" href="https://tudominio.pages.dev/calculadora/potencia-contratada/">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Potencia Contratada P1 y P2",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "url": "https://tudominio.pages.dev/calculadora/potencia-contratada/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">EnergíaHogar Calc</a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/calculadora/potencia-contratada/">Potencia contratada</a>
+        <a href="/calculadora/aerotermia-vs-gas/">Aerotermia vs. Gas</a>
+        <a href="/metodologia/">Metodología</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Calculadora de potencia contratada (P1 y P2)</h1>
+    <p class="lead">Introduce la potencia que tienes en tu factura y la que quieres probar para ver el impacto anual real en euros.</p>
+
+    <div class="calc-layout">
+      <form id="form-potencia" class="card">
+        <div class="grid">
+          <div class="form-group">
+            <label for="p1-actual">Potencia actual P1 (kW)</label>
+            <input id="p1-actual" type="number" step="0.1" min="0" value="4.6">
+          </div>
+          <div class="form-group">
+            <label for="p2-actual">Potencia actual P2 (kW)</label>
+            <input id="p2-actual" type="number" step="0.1" min="0" value="4.6">
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="form-group">
+            <label for="p1-nueva">Nueva potencia P1 (kW)</label>
+            <input id="p1-nueva" type="number" step="0.1" min="0" value="3.45">
+          </div>
+          <div class="form-group">
+            <label for="p2-nueva">Nueva potencia P2 (kW)</label>
+            <input id="p2-nueva" type="number" step="0.1" min="0" value="4.6">
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="form-group">
+            <label for="precio-p1">Precio P1 (€/kW·día)</label>
+            <input id="precio-p1" type="number" step="0.001" min="0">
+            <span class="hint">Puedes copiarlo de tu factura actual.</span>
+          </div>
+          <div class="form-group">
+            <label for="precio-p2">Precio P2 (€/kW·día)</label>
+            <input id="precio-p2" type="number" step="0.001" min="0">
+          </div>
+        </div>
+      </form>
+
+      <aside class="result-box" aria-live="polite">
+        <div id="res-estado">Ahorro anual estimado (impuestos incluidos)</div>
+        <div class="kpi" id="res-ahorro-anual">0,00 €</div>
+        <table class="breakdown">
+          <tr><td>Diferencia mensual</td><td id="res-ahorro-mes">0,00 €</td></tr>
+          <tr><td>Coste actual (sin imp.)</td><td id="res-base-actual">0,00 €</td></tr>
+          <tr><td>Coste actual (con IEE + IVA)</td><td id="res-actual-anual">0,00 €</td></tr>
+          <tr><td>Coste nuevo (sin imp.)</td><td id="res-base-nueva">0,00 €</td></tr>
+          <tr><td>Coste nuevo (con IEE + IVA)</td><td id="res-nueva-anual">0,00 €</td></tr>
+        </table>
+      </aside>
+    </div>
+
+    <section class="notice">
+      <strong>Nota:</strong> El cálculo no incluye el coste puntual de modificación de derechos de acceso si subes potencia, ni posibles descuentos promocionales de tu comercializadora. Consulta la <a href="/metodologia/">metodología</a> para ver la fórmula exacta.
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2026 EnergíaHogar Calc</div>
+      <div class="footer-links">
+        <a href="/">Inicio</a>
+        <a href="/metodologia/">Metodología</a>
+        <a href="/aviso-legal/">Aviso legal y privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/config-tarifas.js"></script>
+  <script src="/js/calc-potencia.js"></script>
+</body>
+</html>
