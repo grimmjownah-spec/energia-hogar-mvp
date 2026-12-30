@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora Coche Eléctrico vs. Gasolina | EnergíaHogar Calc</title>
+  <meta name="description" content="Calcula el ahorro anual y por kilómetro al cargar un coche eléctrico en casa frente a repostar gasolina en España.">
+  <link rel="canonical" href="https://energia-hogar-mvp.grimmjow-nah.workers.dev/calculadora/coche-electrico-vs-gasolina/">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora Coche Eléctrico vs Gasolina",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "url": "https://energia-hogar-mvp.grimmjow-nah.workers.dev/calculadora/coche-electrico-vs-gasolina/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">EnergíaHogar Calc</a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/calculadora/potencia-contratada/">Potencia contratada</a>
+        <a href="/calculadora/aerotermia-vs-gas/">Aerotermia vs. Gas</a>
+        <a href="/calculadora/coche-electrico-vs-gasolina/">EV vs. Gasolina</a>
+        <a href="/metodologia/">Metodología</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Calculadora coche eléctrico vs. gasolina</h1>
+    <p class="lead">Compara el coste por cada 100 km y el ahorro anual cargando en casa frente a un coche de gasolina.</p>
+
+    <div class="calc-grid">
+      <form id="calc-form" class="card">
+        <div class="form-group">
+          <label for="km-ano">Kilómetros al año</label>
+          <input id="km-ano" type="number" step="500" min="0" value="15000">
+        </div>
+        <div class="form-group">
+          <label for="kwh-100">Consumo eléctrico (kWh / 100 km)</label>
+          <input id="kwh-100" type="number" step="0.5" min="1" value="16.5">
+        </div>
+        <div class="form-group">
+          <label for="precio-kwh">Precio electricidad en casa (€/kWh)</label>
+          <input id="precio-kwh" type="number" step="0.01" min="0" value="0.14">
+        </div>
+        <div class="form-group">
+          <label for="perdidas-pct">Pérdidas de carga (%)</label>
+          <input id="perdidas-pct" type="number" step="1" min="0" max="30" value="10">
+        </div>
+        <div class="form-group">
+          <label for="litros-100">Consumo gasolina (L / 100 km)</label>
+          <input id="litros-100" type="number" step="0.2" min="1" value="6.5">
+        </div>
+        <div class="form-group">
+          <label for="precio-litro">Precio gasolina (€/L)</label>
+          <input id="precio-litro" type="number" step="0.01" min="0" value="1.60">
+        </div>
+      </form>
+
+      <aside class="result-box" aria-live="polite">
+        <div>Ahorro anual estimado</div>
+        <div class="kpi" id="res-ahorro-anual">0,00 €</div>
+        <table class="breakdown">
+          <tr><td>Coste EV / 100 km</td><td id="res-ev-100">0,00 €</td></tr>
+          <tr><td>Coste gasolina / 100 km</td><td id="res-gas-100">0,00 €</td></tr>
+          <tr><td>Coste anual EV (con pérdidas)</td><td id="res-ev-anual">0,00 €</td></tr>
+          <tr><td>Coste anual gasolina</td><td id="res-gas-anual">0,00 €</td></tr>
+        </table>
+      </aside>
+    </div>
+
+    <section class="card" aria-labelledby="ejemplo-ev">
+      <h2 id="ejemplo-ev">Ejemplo práctico</h2>
+      <p>
+        Con <strong>15.000 km/año</strong>, <strong>16,5 kWh/100 km</strong> (10 % de pérdidas de carga) a 0,14 €/kWh
+        frente a 6,5 L/100 km a 1,60 €/L, el ahorro anual en combustible ronda los <strong>1.178 €</strong>.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="faq-ev">
+      <h2 id="faq-ev">Preguntas frecuentes</h2>
+      <h3>¿Por qué se suman pérdidas de carga al consumo del coche?</h3>
+      <p>El cargador de a bordo y el cableado disipan calor; en carga doméstica suele rondar entre el 8 % y el 15 %.</p>
+      <h3>¿Qué pasa si cargo en cargadores rápidos públicos?</h3>
+      <p>El precio por kWh suele ser mucho más alto que en casa y reduce o anula la ventaja frente a la gasolina.</p>
+      <h3>¿Incluye seguro, impuestos o mantenimiento?</h3>
+      <p>No; esta calculadora compara solo coste energético por kilómetro.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2026 EnergíaHogar Calc</div>
+      <div class="footer-links">
+        <a href="/">Inicio</a>
+        <a href="/metodologia/">Metodología</a>
+        <a href="/aviso-legal/">Aviso legal y privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/calc-ev.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35fdf826b97f457d90b0e03f834bfd50"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
